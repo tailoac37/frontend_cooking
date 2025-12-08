@@ -3,35 +3,54 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RecipeItem } from "../item/RecipeItem";
-
-interface Recipe {
-  recipe_id: number;
-  title: string;
-  image_url: string;
-  slug?: string;
-  rating?: number;
-}
+import { Recipe } from "@/app/types/recipe";
 
 export default function Section2Home() {
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [topView, setTopView] = useState<Recipe[]>([]);
+  const [topLike, setTopLike] = useState<Recipe[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // 🔹 Lấy toàn bộ công thức từ DB mock
   useEffect(() => {
-    const fetchRecipes = async () => {
+    const fetchTopView = async () => {
       try {
-        const res = await fetch("/api/recipes", { cache: "no-store" });
-        if (!res.ok) throw new Error("Không thể tải công thức");
+        const res = await fetch("/api/proxy/recipes/views/top", {
+          cache: "no-store",
+        });
+
+        console.log("✅ VIEW STATUS:", res.status);
+
         const data = await res.json();
-        setRecipes(Array.isArray(data) ? data : []);
+        console.log("✅ VIEW DATA:", data);
+
+        setTopView(Array.isArray(data) ? data : []);
       } catch (err) {
-        console.error("❌ Lỗi tải công thức:", err);
+        console.error("❌ Lỗi fetch VIEW:", err);
+      }
+    };
+
+    const fetchTopLike = async () => {
+      try {
+        const res = await fetch("/api/proxy/recipes/likes/top", {
+          cache: "no-store",
+        });
+
+        console.log("✅ LIKE STATUS:", res.status);
+
+        const data = await res.json();
+        console.log("✅ LIKE DATA:", data);
+
+        setTopLike(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("❌ Lỗi fetch LIKE:", err);
       } finally {
         setLoading(false);
       }
     };
-    fetchRecipes();
+
+    fetchTopView();
+    fetchTopLike();
   }, []);
+
 
   if (loading) {
     return (
@@ -41,50 +60,45 @@ export default function Section2Home() {
     );
   }
 
-  // ✅ Giả lập 2 nhóm (sau này có thể lọc theo category hoặc rating)
-  const half = Math.ceil(recipes.length / 2);
-  const superDelicious = recipes.slice(0, half);
-  const sweetTooth = recipes.slice(half);
-
   return (
     <section className="container mx-auto px-4 py-12">
-      {/* 🍝 Super Delicious */}
+
+      {/* 🍝 Top View */}
       <h2 className="text-[28px] font-bold text-gray-900 mb-8">
-        Super Delicious
+        Công Thức Nhiều Lượt Xem Nhất
       </h2>
       <div className="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-8 mb-12">
-        {superDelicious.map((item) => (
-          <Link
-            key={item.recipe_id}
-            href={`/recipes/${item.slug || item.recipe_id}`}
-          >
+        {topView.map((item) => (
+          <Link key={item.recipeId} href={`/recipes/${item.recipeId}`}>
             <RecipeItem
               name={item.title}
-              image={item.image_url || "/banner01.jpg"}
-              rating={item.rating || 5}
+              image={item.imageUrl}
+              likeCount={item.likeCount}
+              viewCount={item.viewCount}
+              userName={item.userName}
             />
           </Link>
         ))}
       </div>
 
-      {/* 🍩 Sweet Tooth */}
+      {/* ❤️ Top Like */}
       <h2 className="text-[28px] font-bold text-gray-900 mb-8">
-        Sweet Tooth
+        Công Thức Được Yêu Thích Nhất
       </h2>
       <div className="grid md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-8">
-        {sweetTooth.map((item) => (
-          <Link
-            key={item.recipe_id}
-            href={`/recipes/${item.slug || item.recipe_id}`}
-          >
+        {topLike.map((item) => (
+          <Link key={item.recipeId} href={`/recipes/${item.recipeId}`}>
             <RecipeItem
               name={item.title}
-              image={item.image_url || "/banner01.jpg"}
-              rating={item.rating || 5}
+              image={item.imageUrl}
+              likeCount={item.likeCount}
+              viewCount={item.viewCount}
+              userName={item.userName}
             />
           </Link>
         ))}
       </div>
+
     </section>
   );
 }

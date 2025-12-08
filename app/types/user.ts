@@ -1,14 +1,15 @@
 export interface User {
-  user_id: number
-  username: string
-  full_name: string
+  userId: number
+  userName: string
+  fullName: string
   email: string
-  password_hash: string
-  avatar_url: string
+  passwordHash: string
+  avatarUrl: string
   bio: string
   role: string
-  email_verified: 0 | 1
-  is_active: 0 | 1
-  created_at: string
-  updated_at: string
+  emailVerified: 0 | 1
+  isActive: 0 | 1
+  createdAt: string
+  updatedAt: string
+  token: string
 }

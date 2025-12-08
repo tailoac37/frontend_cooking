@@ -1,37 +1,82 @@
 "use client";
+
+import { useEffect, useState } from "react";
 import { FaPlay } from "react-icons/fa";
-import { db } from "@/app/api/_mockdb"; // ✅ import database mock
+import { RecipeDetail } from "@/app/types/recipeDetail";
 
-export default function Section2Recipe({ recipeId = 1 }: { recipeId?: number }) {
-  // 🔹 Lấy công thức theo ID
-  const recipe = db.recipes.find((r) => r.recipe_id === recipeId);
+export default function Section2Recipe({ recipeId }: { recipeId: number }) {
+  const [recipe, setRecipe] = useState<RecipeDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  if (!recipe) {
-    return <p className="text-center text-gray-500 mt-10">Không tìm thấy công thức</p>;
-  }
+  // 🟢 Fetch chi tiết công thức từ backend
+  useEffect(() => {
+    const fetchRecipe = async () => {
+      try {
+        setLoading(true);
+        const token = localStorage.getItem("token");
 
-  const { description, image_url, video_url } = recipe;
+        const res = await fetch(`/api/proxy/recipes/${recipeId}`, {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : "",
+            "Content-Type": "application/json",
+          },
+          cache: "no-store",
+        });
+
+        if (!res.ok) throw new Error(`Không thể tải công thức (${res.status})`);
+        const data: RecipeDetail = await res.json();
+        console.log("DETAIL DATA:", data);
+        setRecipe(data);
+      } catch (err: any) {
+        console.error("❌ Lỗi tải công thức:", err);
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (recipeId) fetchRecipe();
+  }, [recipeId]);
+
+  // 🕓 Loading
+  if (loading)
+    return (
+      <p className="text-center text-gray-500 mt-10">
+        Đang tải chi tiết công thức #{recipeId}...
+      </p>
+    );
+
+  // ❌ Error / Không có dữ liệu
+  if (error || !recipe)
+    return (
+      <p className="text-center text-gray-500 mt-10">
+        Không thể tải công thức #{recipeId}.
+      </p>
+    );
+
+  const { description, imageUrl } = recipe;
 
   return (
-    <div className="flex flex-col items-center w-full">
-      {/* Mô tả ở trên */}
+    <section className="flex flex-col items-center w-full mt-10">
+      {/* 📝 Mô tả món ăn */}
       <p className="text-gray-700 text-[15px] max-w-3xl text-center mb-6 leading-relaxed">
-        {description}
+        {description || "Không có mô tả cho công thức này."}
       </p>
 
-      {/* Hình ảnh hoặc video */}
-      <div className="relative w-full max-w-5xl rounded-xl overflow-hidden">
+      {/* 🖼 Ảnh chính của món ăn */}
+      <div className="relative w-full max-w-5xl rounded-xl overflow-hidden shadow-md">
         <img
-          src={image_url}
+          src={imageUrl}
           alt={recipe.title}
-          className="w-full h-auto object-cover rounded-xl shadow-md"
+          className="w-full h-auto object-cover rounded-xl"
         />
 
-        {/* Nút Play (hiện nếu có video) */}
-        {video_url && (
+        {/* 🎬 Nếu sau này có video, sẽ bật nút play */}
+        {"videoUrl" in recipe && (recipe as any).videoUrl && (
           <button
             className="absolute inset-0 flex items-center justify-center group"
-            onClick={() => console.log("▶️ Play video:", video_url)}
+            onClick={() => console.log("▶️ Play video:", (recipe as any).videoUrl)}
           >
             <div className="bg-white/80 rounded-full p-5 group-hover:scale-110 transition">
               <FaPlay className="text-gray-900 text-2xl" />
@@ -39,6 +84,6 @@ export default function Section2Recipe({ recipeId = 1 }: { recipeId?: number }) 
           </button>
         )}
       </div>
-    </div>
+    </section>
   );
 }

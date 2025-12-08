@@ -2,12 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { CategoryItem } from "../item/CategoryItem";
+import { Category } from "@/app/types/category";
 
-interface Category {
-  category_id: number;
-  name: string;
-  image_url: string;
-}
+
 
 export default function Section3Home() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -17,7 +14,7 @@ export default function Section3Home() {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const res = await fetch("/api/categories", { cache: "no-store" });
+        const res = await fetch("/api/proxy/categories", { cache: "no-store" });
         if (!res.ok) throw new Error("Không thể tải danh mục");
         const data = await res.json();
         setCategories(Array.isArray(data) ? data : []);
@@ -29,6 +26,7 @@ export default function Section3Home() {
     };
     fetchCategories();
   }, []);
+
 
   if (loading)
     return (
@@ -47,7 +45,7 @@ export default function Section3Home() {
   return (
     <section className="max-w-6xl mx-auto px-4 py-12 text-center">
       <h2 className="text-[26px] sm:text-[28px] font-bold text-gray-900 mb-10">
-        Popular Categories
+        Danh Mục Món Ăn
       </h2>
 
       <div
@@ -66,9 +64,10 @@ export default function Section3Home() {
       >
         {categories.map((item) => (
           <CategoryItem
-            key={item.category_id}
+            key={item.categoryId}
             name={item.name}
-            image={item.image_url || "/banner01.jpg"}
+            image={item.imageUrl || "/banner01.jpg"}
+            id={item.categoryId}         
           />
         ))}
       </div>

@@ -4,15 +4,8 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { FaArrowRight, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { FaArrowTrendUp } from "react-icons/fa6";
+import { Recipe } from "@/app/types/recipe";
 
-interface Recipe {
-  recipe_id: number;
-  title: string;
-  description?: string;
-  image_url: string;
-  stats?: { trend?: number };
-  slug?: string;
-}
 
 export const Section1Home = () => {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -24,7 +17,15 @@ export const Section1Home = () => {
   useEffect(() => {
     const fetchRecipes = async () => {
       try {
-        const res = await fetch("/api/recipes", { cache: "no-store" });
+        const token = localStorage.getItem("token") || "";
+
+        const res = await fetch("/api/proxy/recipes", {
+          cache: "no-store",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
         const data = await res.json();
         setRecipes(Array.isArray(data) ? data.slice(0, 5) : []);
       } catch (err) {
@@ -62,9 +63,9 @@ export const Section1Home = () => {
     const width = rect.width;
 
     if (x < width * 0.2) {
-      prevSlide(); // click vùng trái
+      prevSlide();
     } else if (x > width * 0.8) {
-      nextSlide(); // click vùng phải
+      nextSlide();
     }
   };
 
@@ -82,53 +83,55 @@ export const Section1Home = () => {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="max-w-6xl mx-auto relative">
-        {/* ✅ Slider container */}
+        {/* SLIDER */}
         <div
           className="relative w-full h-[440px] md:h-[460px] lg:h-[480px] cursor-pointer"
-          onClick={handleClick} // 👈 click thay vì hover
+          onClick={handleClick}
         >
           {recipes.map((recipe, i) => (
             <div
-              key={recipe.recipe_id}
-              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
-                i === current ? "opacity-100 z-10" : "opacity-0 z-0"
-              }`}
+              key={`${recipe.recipeId}-${i}`}   // 🔥 KEY FIXED!
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${i === current ? "opacity-100 z-10" : "opacity-0 z-0"
+                }`}
             >
-              <div className="grid md:grid-cols-2 rounded-2xl overflow-hidden shadow-md border border-gray-100 bg-white h-full">
-                {/* LEFT IMAGE */}
-                <div className="flex items-center justify-center bg-white overflow-hidden">
-                  <img
-                    src={recipe.image_url || "/banner01.jpg"}
-                    alt={recipe.title}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* RIGHT TEXT */}
-                <div className="flex flex-col justify-center bg-[#EAF3FF] px-10 py-8 h-full">
-                  <div className="flex items-center gap-2 text-[16px] font-medium text-gray-600 mb-3">
-                    <FaArrowTrendUp className="text-gray-800" />
-                    {recipe.stats?.trend || 85}% would make this again
+              <Link href={`/recipes/${recipe.recipeId}`} className="block h-full">
+                <div
+                  className="grid md:grid-cols-2 rounded-2xl overflow-hidden shadow-md border border-gray-100 bg-white h-full"
+                >
+                  {/* LEFT IMAGE */}
+                  <div className="
+      bg-white overflow-hidden 
+      h-[220px]
+      sm:h-[260px]
+      md:h-full
+      flex items-center justify-center
+    ">
+                    <img
+                      src={recipe.imageUrl}
+                      alt={recipe.title}
+                      className="w-full h-full object-contain md:object-cover"
+                    />
                   </div>
 
-                  <h1 className="text-[32px] sm:text-[36px] font-extrabold text-gray-900 leading-tight mb-4">
-                    {recipe.title}
-                  </h1>
+                  {/* RIGHT TEXT */}
+                  <div className="flex flex-col justify-center bg-[#EAF3FF] px-10 py-8 h-full">
+                    <div className="flex items-center gap-2 text-[16px] font-medium text-gray-600 mb-3">
+                      <FaArrowTrendUp className="text-gray-800" />
+                      {recipe.viewCount} views
+                    </div>
 
-                  <p className="text-gray-700 text-[16px] mb-6 leading-relaxed line-clamp-3">
-                    {recipe.description ||
-                      "A delightful recipe you’ll love to make again and again!"}
-                  </p>
+                    <h1 className="text-[32px] sm:text-[36px] font-extrabold text-gray-900 leading-tight mb-4">
+                      {recipe.title}
+                    </h1>
 
-                  <Link
-                    href={`/recipes/${recipe.slug || recipe.recipe_id}`}
-                    className="self-start flex items-center gap-2 text-[15px] font-medium text-gray-900 hover:gap-3 transition-all"
-                  >
-                    <span>Read more</span>
-                    <FaArrowRight />
-                  </Link>
+                    <p className="text-gray-700 text-[16px] mb-6 leading-relaxed line-clamp-3">
+                      {recipe.description ||
+                        "A delightful recipe you’ll love to make again and again!"}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Link>
+
             </div>
           ))}
         </div>
@@ -152,11 +155,10 @@ export const Section1Home = () => {
         <div className="flex justify-center mt-6 gap-2">
           {recipes.map((_, i) => (
             <button
-              key={i}
+              key={`dot-${i}`}   // 🔥 DOT KEY FIXED!
               onClick={() => setCurrent(i)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                i === current ? "bg-orange-500" : "bg-gray-300"
-              }`}
+              className={`w-3 h-3 rounded-full transition-all ${i === current ? "bg-orange-500" : "bg-gray-300"
+                }`}
             />
           ))}
         </div>

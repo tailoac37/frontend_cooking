@@ -1,39 +1,52 @@
 import Image from "next/image";
-import { FaStar } from "react-icons/fa";
+import { FaHeart, FaEye } from "react-icons/fa";
 
 interface RecipeItemProps {
   name: string;
   image: string;
-  rating: number;
+  likeCount: number;
+  viewCount: number;
+  userName: string;
 }
 
-export const RecipeItem = ({ name, image, rating }: RecipeItemProps) => {
+export const RecipeItem = ({
+  name,
+  image,
+  likeCount,
+  viewCount,
+  userName,
+}: RecipeItemProps) => {
   return (
-    <div className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all">
+    <div className="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all bg-white border border-gray-100">
+      
       {/* IMAGE */}
-      <Image
-        src={image}
-        alt={name}
-        width={400}
-        height={260}
-        className="w-full h-[260px] object-cover"
-      />
+      <div className="relative w-full h-[240px]">
+        <Image
+          src={image || "/placeholder.png"}
+          alt={name}
+          fill
+          className="object-cover"
+          sizes="100%"
+        />
+      </div>
 
       {/* CONTENT */}
       <div className="p-4">
-        {/* Rating */}
-        <div className="flex gap-1 text-[#ff4d00] mb-2">
-          {Array(rating)
-            .fill(0)
-            .map((_, i) => (
-              <FaStar key={i} size={14} />
-            ))}
-        </div>
-
-        {/* Title */}
-        <h3 className="text-[16px] font-bold text-gray-800">
+        <h3 className="text-[16px] font-bold text-gray-800 mb-1 line-clamp-2">
           {name}
         </h3>
+
+        <p className="text-sm text-gray-500 mb-3">@{userName}</p>
+
+        {/* Stats */}
+        <div className="flex items-center gap-4 text-sm text-gray-600">
+          <span className="flex items-center gap-1">
+            <FaHeart className="text-red-500" /> {likeCount ?? 0}
+          </span>
+          <span className="flex items-center gap-1">
+            <FaEye className="text-blue-500" /> {viewCount ?? 0}
+          </span>
+        </div>
       </div>
     </div>
   );

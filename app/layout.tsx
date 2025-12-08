@@ -3,6 +3,8 @@ import "./globals.css";
 import { Header } from "./components/header/Header";
 import { Footer } from "./components/footer/Footer";
 import { AuthProvider } from "./contexts/AuthContext";
+import { NotificationProvider } from "./contexts/NotificationContext";
+import ChatWidget from "./components/chat/ChatWidget";
 
 export const metadata: Metadata = {
   title: "cooking_app",
@@ -18,11 +20,14 @@ export default function RootLayout({
     <html lang="vi">
       <body className="bg-[#ffffff]">
         <AuthProvider>
-          <Header/>
+          <NotificationProvider>
+            <Header />
             <main>
               {children}
+              <ChatWidget/> {/* Widget luôn hiện */}
             </main>
-          <Footer/>
+            <Footer />
+          </NotificationProvider>
         </AuthProvider>
       </body>
     </html>

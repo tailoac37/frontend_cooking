@@ -5,30 +5,36 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "i.pravatar.cc", // ảnh random avatar
+        hostname: "i.pravatar.cc",
       },
       {
         protocol: "https",
-        hostname: "picsum.photos", // ảnh random demo
+        hostname: "picsum.photos",
       },
       {
         protocol: "https",
-        hostname: "**.fbcdn.net", // Facebook avatar (nếu có)
+        hostname: "**.fbcdn.net",
       },
       {
         protocol: "https",
-        hostname: "**.googleusercontent.com", // Google avatar
+        hostname: "**.googleusercontent.com",
       },
       {
         protocol: "https",
-        hostname: "**.githubusercontent.com", // GitHub avatar
+        hostname: "**.githubusercontent.com",
       },
       {
         protocol: "https",
-        hostname: "**.imgur.com", // Imgur (nếu dùng)
+        hostname: "**.imgur.com",
+      },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com", // 🟢 thêm dòng này!
+        pathname: "/**",
       },
     ],
   },
+  
 };
 
 export default nextConfig;

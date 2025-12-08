@@ -1,4 +1,4 @@
-'use client'
+'use client';
 
 import Link from "next/link";
 import {
@@ -10,6 +10,7 @@ import {
   FiUsers,
   FiUpload,
   FiRepeat,
+  FiBarChart2,
 } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/contexts/AuthContext";
@@ -19,28 +20,51 @@ interface UserMenuProps {
 }
 
 export const UserMenu = ({ onClose }: UserMenuProps) => {
-  const { user, logout } = useAuth();
+  const { user, logout, loading } = useAuth();
   const router = useRouter();
 
   const handleLogout = () => {
     logout();
-    onClose();
     router.push("/login");
+    onClose();
   };
 
+  // 🕐 Đang tải user → hiển thị skeleton hoặc thông báo
+  if (loading) {
+    return (
+      <div className="p-4 text-sm text-gray-500 text-center">
+        Đang tải thông tin người dùng...
+      </div>
+    );
+  }
+
+  // ❌ Chưa đăng nhập
+  if (!user) {
+    return (
+      <div className="p-4 text-sm text-gray-500 text-center">
+        <p>Bạn chưa đăng nhập.</p>
+        <button
+          onClick={() => router.push("/login")}
+          className="mt-2 text-orange-500 hover:underline"
+        >
+          Đăng nhập ngay
+        </button>
+      </div>
+    );
+  }
+
   // 🔸 Lấy chữ cái đầu nếu không có avatar
-  const initials = user?.full_name
-    ? user.full_name.charAt(0).toUpperCase()
+  const initials = user.userName
+    ? user.userName.charAt(0).toUpperCase()
     : "U";
 
   return (
     <div className="absolute right-0 top-full mt-2 w-64 bg-white rounded-lg shadow-lg border border-gray-100 z-50 overflow-hidden">
       {/* === USER INFO === */}
       <div className="flex items-center gap-3 p-4 border-b border-gray-100">
-        {/* ✅ Nếu có avatar_url thì hiển thị ảnh thật */}
-        {user?.avatar_url ? (
+        {user.avatarUrl ? (
           <img
-            src={user.avatar_url}
+            src={user.avatarUrl}
             alt="Avatar"
             className="w-10 h-10 rounded-full object-cover border border-gray-200"
           />
@@ -51,10 +75,14 @@ export const UserMenu = ({ onClose }: UserMenuProps) => {
         )}
 
         <div>
-          <div className="font-semibold">{user?.full_name || "Người dùng"}</div>
-          <div className="text-sm text-gray-500">@{user?.username || "username"}</div>
+          <div className="font-semibold">
+            {user.userName || "Đang tải..."}
+          </div>
+          <div className="text-sm text-gray-500">
+            @{user.userName || "đang tải..."}
+          </div>
           <div className="text-xs text-gray-400">
-            {user?.role === "admin" ? "Quản trị viên" : "Thành viên"}
+            {user.role === "admin" ? "Quản trị viên" : "Thành viên"}
           </div>
         </div>
       </div>
@@ -62,13 +90,23 @@ export const UserMenu = ({ onClose }: UserMenuProps) => {
       {/* === MAIN MENU === */}
       <nav className="p-2">
         <Link
-          href="/user"
+          href="/profile"
           onClick={onClose}
           className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-50 text-gray-700"
         >
           <FiUser className="w-5 h-5" />
           <span>Bếp cá nhân</span>
         </Link>
+        
+        <Link
+          href="/statistics"
+          onClick={onClose}
+          className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-50 text-gray-700"
+        >
+          <FiBarChart2 className="w-5 h-5" />
+          <span>Thống kê</span>
+        </Link>
+
 
         <Link
           href="/friends"
@@ -76,7 +114,7 @@ export const UserMenu = ({ onClose }: UserMenuProps) => {
           className="flex items-center gap-3 px-3 py-2 rounded-md hover:bg-gray-50 text-gray-700"
         >
           <FiUsers className="w-5 h-5" />
-          <span>Bạn bè</span>
+          <span>Bạn bếp</span>
         </Link>
 
         <Link

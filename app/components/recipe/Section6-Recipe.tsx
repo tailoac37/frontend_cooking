@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { db } from "@/app/api/_mockdb";
 import Image from "next/image";
 
 export default function Section6Recipe({ recipeId = 1 }: { recipeId?: number }) {
