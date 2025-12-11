@@ -6,7 +6,7 @@ export async function GET(req: NextRequest, ctx: any) {
 
     const token = req.headers.get("authorization");
 
-    const backendURL = `https://cookingweb.onrender.com/api/categories/${id}`;
+    const backendURL = `http://localhost:8081/api/categories/${id}`;
 
     // Tạo header động — KHÔNG gửi Authorization rỗng!!!
     const headers: any = {

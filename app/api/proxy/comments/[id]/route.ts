@@ -17,7 +17,7 @@ export async function PUT(
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/user/comments/${id}`,
+      `http://localhost:8081/api/user/comments/${id}`,
       {
         method: "PUT",
         headers: {
@@ -52,7 +52,7 @@ export async function DELETE(
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/user/comments/${id}`,
+      `http://localhost:8081/api/user/comments/${id}`,
       {
         method: "DELETE",
         headers: { Authorization: token },

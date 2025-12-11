@@ -9,7 +9,7 @@ export async function POST(
   const body = await req.json();
 
   try {
-    const backendURL = `https://cookingweb.onrender.com/api/admin/recipes/${id}/approve`;
+    const backendURL = `http://localhost:8081/api/admin/recipes/${id}/approve`;
 
     const res = await fetch(backendURL, {
       method: "POST",

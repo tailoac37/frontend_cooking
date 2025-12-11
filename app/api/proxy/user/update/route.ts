@@ -12,7 +12,7 @@ export async function PUT(req: Request) {
     console.log("📦 FormData nhận từ FE:", Array.from(formData.entries()));
 
     // 🟢 Gửi sang backend thật (PUT)
-    const res = await fetch("https://cookingweb.onrender.com/api/user/me", {
+    const res = await fetch("http://localhost:8081/api/user/me", {
       method: "PUT",
       headers: {
         Authorization: token,

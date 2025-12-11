@@ -1,5 +1,5 @@
 
-const BASE_URL = "https://cookingweb.onrender.com/api/user/statistics";
+const BASE_URL = "http://localhost:8081/api/user/statistics";
 
 export async function proxyGET(path: string, req: Request) {
   const token = req.headers.get("authorization");

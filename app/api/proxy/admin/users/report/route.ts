@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
 
-    const res = await fetch("https://cookingweb.onrender.com/api/user/report", {
+    const res = await fetch("http://localhost:8081/api/user/report", {
       method: "POST",
       headers: {
         Authorization: token,

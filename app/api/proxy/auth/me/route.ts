@@ -5,7 +5,7 @@ export async function GET(req: Request) {
   const authHeader = req.headers.get("authorization");
 
   try {
-    const res = await fetch("https://cookingweb.onrender.com/api/user/me", {
+    const res = await fetch("http://localhost:8081/api/user/me", {
       headers: { Authorization: authHeader || "" },
     });
 

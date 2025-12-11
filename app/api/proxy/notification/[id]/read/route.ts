@@ -15,7 +15,7 @@ export async function PATCH(req: NextRequest, ctx: any) {
 
     const token = req.headers.get("authorization") || "";
 
-    const backendURL = `https://cookingweb.onrender.com/api/user/notifications/${id}/read`;
+    const backendURL = `http://localhost:8081/api/user/notifications/${id}/read`;
 
     const res = await fetch(backendURL, {
       method: "PATCH",

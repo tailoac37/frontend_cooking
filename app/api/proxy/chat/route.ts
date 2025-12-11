@@ -24,7 +24,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const backendRes = await fetch("https://cookingweb.onrender.com/api/chat", {
+    const backendRes = await fetch("http://localhost:8081/api/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

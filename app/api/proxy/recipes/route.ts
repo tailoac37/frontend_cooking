@@ -9,7 +9,7 @@ export async function GET(req: Request) {
   }
 
   try {
-    const res = await fetch("https://cookingweb.onrender.com/api/recipes", {
+    const res = await fetch("http://localhost:8081/api/recipes", {
       headers: {
         Authorization: token,
       },
@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   try {
     const token = req.headers.get("authorization") || "";
     const contentType = req.headers.get("content-type") || "";
-    const backendUrl = "https://cookingweb.onrender.com/api/user/recipes";
+    const backendUrl = "http://localhost:8081/api/user/recipes";
 
     // ✅ Không dùng req.formData() — đọc raw stream multipart
     const bodyBuffer = await req.arrayBuffer();

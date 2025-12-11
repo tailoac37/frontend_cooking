@@ -16,7 +16,7 @@ export async function GET(
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/recipes/${id}`,
+      `http://localhost:8081/api/recipes/${id}`,
       {
         headers: {
           Authorization: token,
@@ -102,7 +102,7 @@ export async function PUT(req: NextRequest, context: any): Promise<NextResponse>
         console.log("👉 Sending to backend...");
 
         const backendRes = await fetch(
-            `https://cookingweb.onrender.com/api/user/recipes/${recipeId}`,
+            `http://localhost:8081/api/user/recipes/${recipeId}`,
             {
                 method: "PUT",
                 headers: {

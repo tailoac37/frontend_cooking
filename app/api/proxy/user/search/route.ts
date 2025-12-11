@@ -13,7 +13,7 @@ export async function GET(req: Request) {
     console.log('🔍 Gửi tìm kiếm user:', find)
 
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/getUser/search?find=${encodeURIComponent(find)}`,
+      `http://localhost:8081/api/getUser/search?find=${encodeURIComponent(find)}`,
       {
         headers: {
           Authorization: token || '',

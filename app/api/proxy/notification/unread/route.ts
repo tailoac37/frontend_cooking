@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
       : `Bearer ${rawToken}`;
 
     const backendURL =
-      "https://cookingweb.onrender.com/api/user/notification/unread";
+      "http://localhost:8081/api/user/notification/unread";
 
     const res = await fetch(backendURL, {
       method: "GET",

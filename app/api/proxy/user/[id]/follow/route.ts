@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, context: any) {
 
   try {
     const backendRes = await fetch(
-      `https://cookingweb.onrender.com/api/user/${id}/follow`,
+      `http://localhost:8081/api/user/${id}/follow`,
       {
         method: "POST",
         headers: { Authorization: token },
@@ -50,7 +50,7 @@ export async function DELETE(req: NextRequest, context: any) {
 
   try {
     const backendRes = await fetch(
-      `https://cookingweb.onrender.com/api/user/${id}/follow`,
+      `http://localhost:8081/api/user/${id}/follow`,
       {
         method: "DELETE",
         headers: { Authorization: token },

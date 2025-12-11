@@ -6,7 +6,7 @@ export async function GET(req: NextRequest) {
     if (!token) return NextResponse.json({ message: "Missing token" }, { status: 401 });
 
     const backend = await fetch(
-      "https://cookingweb.onrender.com/api/user/recipes/favorite",
+      "http://localhost:8081/api/user/recipes/favorite",
       { headers: { Authorization: token } }
     );
 
@@ -42,7 +42,7 @@ export async function DELETE(req: NextRequest) {
 
     // ⭐ Forward DELETE tới backend
     const backend = await fetch(
-      `https://cookingweb.onrender.com/api/user/recipes/${recipeId}/favorite`,
+      `http://localhost:8081/api/user/recipes/${recipeId}/favorite`,
       {
         method: "DELETE",
         headers: { Authorization: token },

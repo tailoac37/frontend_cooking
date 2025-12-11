@@ -6,7 +6,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/admin/users?${query}`,
+      `http://localhost:8081/api/admin/users?${query}`,
       {
         method: "GET",
         headers: { Authorization: token },

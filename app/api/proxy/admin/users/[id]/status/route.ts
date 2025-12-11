@@ -17,7 +17,7 @@ export async function PATCH(
   }
 
   try {
-    const backendURL = `https://cookingweb.onrender.com/api/admin/users/${id}/status`;
+    const backendURL = `http://localhost:8081/api/admin/users/${id}/status`;
 
     const res = await fetch(backendURL, {
       method: "PATCH",

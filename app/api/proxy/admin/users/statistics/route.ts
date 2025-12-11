@@ -5,7 +5,7 @@ export async function GET(req: NextRequest) {
 
   try {
     const res = await fetch(
-      "https://cookingweb.onrender.com/api/admin/users/statistics",
+      "http://localhost:8081/api/admin/users/statistics",
       {
         method: "GET",
         headers: {

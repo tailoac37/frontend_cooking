@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
   try {
-    const backendURL = "https://cookingweb.onrender.com/api/categories";
+    const backendURL = "http://localhost:8081/api/categories";
 
     const res = await fetch(backendURL, {
       method: "GET",

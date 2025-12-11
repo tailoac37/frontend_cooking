@@ -14,7 +14,7 @@ export async function PATCH(
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/admin/categories/${id}/deactivate`,
+      `http://localhost:8081/api/admin/categories/${id}/deactivate`,
       {
         method: "PATCH",
         headers: {

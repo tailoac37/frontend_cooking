@@ -14,7 +14,7 @@ export async function GET(
 
   try {
     const backendRes = await fetch(
-      `https://cookingweb.onrender.com/api/${id}/following`,
+      `http://localhost:8081/api/${id}/following`,
       {
         method: "GET",
         headers: {

@@ -12,7 +12,7 @@ export async function POST(req: NextRequest, context: any) {
 
     const token = req.headers.get("authorization") || "";
 
-    const backendURL = `https://cookingweb.onrender.com/api/user/recipes/${id}/like`;
+    const backendURL = `http://localhost:8081/api/user/recipes/${id}/like`;
 
     const res = await fetch(backendURL, {
       method: "POST",

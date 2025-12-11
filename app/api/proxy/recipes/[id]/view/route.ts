@@ -7,7 +7,7 @@ export async function PATCH(req: NextRequest, context: any) {
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/recipes/${id}/view`,
+      `http://localhost:8081/api/recipes/${id}/view`,
       {
         method: "PATCH",
         headers: {

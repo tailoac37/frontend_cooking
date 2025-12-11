@@ -4,7 +4,7 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string 
   const { id } = await ctx.params;
   const token = req.headers.get("authorization") ?? "";
 
-  const res = await fetch(`https://cookingweb.onrender.com/api/admin/report/${id}`, {
+  const res = await fetch(`http://localhost:8081/api/admin/report/${id}`, {
     headers: { Authorization: token },
   });
 
@@ -21,7 +21,7 @@ export async function PATCH(req: NextRequest, ctx: { params: Promise<{ id: strin
   const token = req.headers.get("authorization") ?? "";
   const body = await req.json();
 
-  const res = await fetch(`https://cookingweb.onrender.com/api/admin/report/${id}`, {
+  const res = await fetch(`http://localhost:8081/api/admin/report/${id}`, {
     method: "PATCH",
     headers: {
       Authorization: token,

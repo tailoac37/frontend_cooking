@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   const body = await req.json();
 
   try {
-    const res = await fetch("https://cookingweb.onrender.com/api/auth/register", {
+    const res = await fetch("http://localhost:8081/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

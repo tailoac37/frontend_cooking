@@ -5,7 +5,7 @@ export async function GET(req: NextRequest, context: any) {
 
   try {
     const backendRes = await fetch(
-      `https://cookingweb.onrender.com/api/${id}/followers`,
+      `http://localhost:8081/api/${id}/followers`,
       { method: "GET" }
     );
 

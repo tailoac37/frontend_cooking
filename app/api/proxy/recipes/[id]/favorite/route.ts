@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, context: any) {
     }
 
     const backendRes = await fetch(
-      `https://cookingweb.onrender.com/api/user/recipes/${id}/favorite`,
+      `http://localhost:8081/api/user/recipes/${id}/favorite`,
       {
         method: "POST",
         headers: {
@@ -47,7 +47,7 @@ export async function DELETE(req: NextRequest, context: any) {
     }
 
     const backendRes = await fetch(
-      `https://cookingweb.onrender.com/api/user/recipes/${id}/favorite`,
+      `http://localhost:8081/api/user/recipes/${id}/favorite`,
       {
         method: "DELETE",
         headers: {
@@ -83,7 +83,7 @@ export async function GET(req: NextRequest) {
     }
 
     const backendRes = await fetch(
-      "https://cookingweb.onrender.com/api/user/recipes/favorite",
+      "http://localhost:8081/api/user/recipes/favorite",
       {
         method: "GET",
         headers: {

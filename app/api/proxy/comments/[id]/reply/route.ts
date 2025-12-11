@@ -10,7 +10,7 @@ export async function POST(req: NextRequest, context: any) {
 
     try {
         const res = await fetch(
-            `https://cookingweb.onrender.com/api/user/comments/${id}/reply`,
+            `http://localhost:8081/api/user/comments/${id}/reply`,
             {
                 method: "POST",
                 headers: {

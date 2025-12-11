@@ -16,7 +16,7 @@ export async function GET(
   const token = req.headers.get("authorization") ?? "";
 
   try {
-    const backendURL = `https://cookingweb.onrender.com/api/admin/users/${id}`;
+    const backendURL = `http://localhost:8081/api/admin/users/${id}`;
 
     const res = await fetch(backendURL, {
       method: "GET",

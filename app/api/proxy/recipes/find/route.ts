@@ -5,7 +5,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
 
     const backendResponse = await fetch(
-      "https://cookingweb.onrender.com/api/recipes/find",
+      "http://localhost:8081/api/recipes/find",
       {
         method: "POST",
         headers: {

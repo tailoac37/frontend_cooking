@@ -18,7 +18,7 @@ export async function PATCH(
 
     // ❗Không set Content-Type — để fetch tự set boundary
     const backendRes = await fetch(
-      `https://cookingweb.onrender.com/api/admin/categories/${id}`,
+      `http://localhost:8081/api/admin/categories/${id}`,
       {
         method: "PATCH",
         headers: {
@@ -51,7 +51,7 @@ export async function DELETE(
   const token = req.headers.get("authorization") ?? "";
 
   const res = await fetch(
-    `https://cookingweb.onrender.com/api/admin/categories/${id}`,
+    `http://localhost:8081/api/admin/categories/${id}`,
     {
       method: "DELETE",
       headers: { Authorization: token },

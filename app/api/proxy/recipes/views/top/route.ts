@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    const url = "https://cookingweb.onrender.com/api/recipes/popular";
+    const url = "http://localhost:8081/api/recipes/popular";
 
     const res = await fetch(url, { method: "GET", cache: "no-store" });
 

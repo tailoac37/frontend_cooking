@@ -8,7 +8,7 @@ export async function GET(req: NextRequest, context: any) {
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/recipes/${id}/comments`,
+      `http://localhost:8081/api/recipes/${id}/comments`,
       {
         cache: "no-store",
         headers: {
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest, context: any) {
 
   try {
     const res = await fetch(
-      `https://cookingweb.onrender.com/api/user/recipes/${id}/comments`,
+      `http://localhost:8081/api/user/recipes/${id}/comments`,
       {
         method: "POST",
         headers: {

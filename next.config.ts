@@ -29,12 +29,16 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "images.unsplash.com", // Unsplash images
+      },
+      {
+        protocol: "https",
         hostname: "res.cloudinary.com", // 🟢 thêm dòng này!
         pathname: "/**",
       },
     ],
   },
-  
+
 };
 
 export default nextConfig;

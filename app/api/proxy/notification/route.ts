@@ -9,7 +9,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Missing token" }, { status: 401 });
     }
 
-    const backendURL = "https://cookingweb.onrender.com/api/user/notifications";
+    const backendURL = "http://localhost:8081/api/user/notifications";
 
     const res = await fetch(backendURL, {
       method: "GET",
@@ -41,7 +41,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Missing token" }, { status: 401 });
     }
 
-    const backendURL = "https://cookingweb.onrender.com/api/user/notifications";
+    const backendURL = "http://localhost:8081/api/user/notifications";
 
     const res = await fetch(backendURL, {
       method: "DELETE",

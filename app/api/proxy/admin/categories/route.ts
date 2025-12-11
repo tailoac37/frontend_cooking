@@ -7,7 +7,7 @@ export async function POST(req: NextRequest) {
     const bodyBuffer = await req.arrayBuffer();
 
     const backendRes = await fetch(
-      "https://cookingweb.onrender.com/api/admin/categories",
+      "http://localhost:8081/api/admin/categories",
       {
         method: "POST",
         headers: {

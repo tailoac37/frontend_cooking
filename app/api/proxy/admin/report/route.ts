@@ -5,7 +5,7 @@ export async function GET(req: NextRequest) {
   const url = new URL(req.url);
   const status = url.searchParams.get("status") || "";
 
-  const backendURL = `https://cookingweb.onrender.com/api/admin/report${status ? "?status=" + status : ""}`;
+  const backendURL = `http://localhost:8081/api/admin/report${status ? "?status=" + status : ""}`;
 
   const res = await fetch(backendURL, {
     method: "GET",

@@ -13,7 +13,7 @@ export async function DELETE(req: NextRequest, context: any) {
     const token = req.headers.get("authorization") || "";
 
     // 🔗 Backend URL chính xác
-    const backendURL = `https://cookingweb.onrender.com/api/user/recipes/${id}/like`;
+    const backendURL = `http://localhost:8081/api/user/recipes/${id}/like`;
 
     // Forward request
     const res = await fetch(backendURL, {

@@ -17,7 +17,7 @@ export async function POST(
   const body = await req.json(); // {"adminNote": "..."} từ FE
 
   try {
-    const backendURL = `https://cookingweb.onrender.com/api/admin/recipes/${id}/reject`;
+    const backendURL = `http://localhost:8081/api/admin/recipes/${id}/reject`;
 
     const res = await fetch(backendURL, {
       method: "POST",

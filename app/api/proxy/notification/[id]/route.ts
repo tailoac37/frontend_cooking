@@ -14,7 +14,7 @@ export async function DELETE(req: NextRequest, ctx: any) {
 
     const token = req.headers.get("authorization") || "";
 
-    const backendURL = `https://cookingweb.onrender.com/api/user/notifications/${id}`;
+    const backendURL = `http://localhost:8081/api/user/notifications/${id}`;
 
     const res = await fetch(backendURL, {
       method: "DELETE",
