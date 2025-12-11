@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const API_BASE = "https://cookingweb.onrender.com/api";
+const API_BASE = "http://localhost:8081/api";
 
 export async function POST(req: NextRequest, context: any) {
   const { id } = await context.params;

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
   const token = req.headers.get("authorization") ?? "";
-  const backend = "https://cookingweb.onrender.com";
+  const backend = "http://localhost:8081";
 
   try {
     const res = await fetch(`${backend}/api/admin/activity/stats`, {

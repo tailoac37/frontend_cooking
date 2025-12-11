@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const backend = "https://cookingweb.onrender.com";
+const backend = "http://localhost:8081";
 
 export async function GET(req: NextRequest) {
   const token = req.headers.get("authorization") ?? "";

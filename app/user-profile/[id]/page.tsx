@@ -44,7 +44,6 @@ export default function UserProfilePage() {
         console.log('✅ User detail:', data)
         setProfile(data);
         setIsFollowing(data.following);
-        console.log('✅ User detail:', data)
       } catch (err) {
         console.error('❌ Lỗi tải user:', err)
       } finally {
@@ -99,35 +98,35 @@ export default function UserProfilePage() {
 
   // 🚨 REPORT USER
   const handleReportUser = async () => {
-  if (!token) {
-    alert("Bạn cần đăng nhập để báo cáo người dùng.");
-    return;
-  }
+    if (!token) {
+      alert("Bạn cần đăng nhập để báo cáo người dùng.");
+      return;
+    }
 
-  const payload: ReportRequest = {
-    reportedUserId: Number(id),
-    reportType: "USER",
-    reason: reportReason as any,
-    description: reportDescription,
+    const payload: ReportRequest = {
+      reportedUserId: Number(id),
+      reportType: "USER",
+      reason: reportReason as any,
+      description: reportDescription,
+    };
+
+    const res = await fetch("/api/proxy/user/report", {
+      method: "POST",
+      headers: {
+        Authorization: token.startsWith("Bearer ") ? token : `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (res.ok) {
+      alert("Đã gửi báo cáo người dùng thành công!");
+      setShowReportUser(false);
+      setReportDescription("");
+    } else {
+      alert("Không thể gửi báo cáo.");
+    }
   };
-
-  const res = await fetch("/api/proxy/user/report", {
-    method: "POST",
-    headers: {
-      Authorization: token.startsWith("Bearer ") ? token : `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
-
-  if (res.ok) {
-    alert("Đã gửi báo cáo người dùng thành công!");
-    setShowReportUser(false);
-    setReportDescription("");
-  } else {
-    alert("Không thể gửi báo cáo.");
-  }
-};
 
 
 

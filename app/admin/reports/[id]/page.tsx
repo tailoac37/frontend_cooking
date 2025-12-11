@@ -81,7 +81,7 @@ export default function ReportDetailPage() {
 
                 <div>
                     <p className="text-xs text-gray-500 mb-1">Người báo cáo</p>
-                    <p>{report.userName || "(Không rõ)"}</p>
+                    <p>{report.reporterName || "(Không rõ)"}</p>
                 </div>
 
                 <div>

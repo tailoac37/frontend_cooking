@@ -5,7 +5,7 @@ let stompClient: Client | null = null;
 
 export const connectSocket = (token: string, onMessage: (msg: any) => void) => {
   return new Promise<void>((resolve, reject) => {
-    const socket = new SockJS("https://cookingweb.onrender.com/ws");
+    const socket = new SockJS("http://localhost:8081/ws");
 
     stompClient = new Client({
       webSocketFactory: () => socket as any,

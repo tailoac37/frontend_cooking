@@ -6,7 +6,7 @@ export async function GET(
 ) {
   const { adminId } = await context.params;
   const token = req.headers.get("authorization") ?? "";
-  const backend = "https://cookingweb.onrender.com";
+  const backend = "http://localhost:8081";
 
   if (!adminId) {
     return NextResponse.json(

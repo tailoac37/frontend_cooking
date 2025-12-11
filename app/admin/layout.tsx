@@ -45,6 +45,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: "Hoạt động", href: "/admin/activity" },
     { name: "Danh mục", href: "/admin/categories" },
     { name: "Báo cáo vi phạm", href: "/admin/reports" },
+    { name: "Chat nội bộ", href: "/admin/chat" },
   ];
 
   return (
@@ -65,10 +66,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 key={item.href}
                 href={item.href}
                 className={`flex items-center px-3 py-2 rounded-xl text-sm font-medium transition
-                  ${
-                    active
-                      ? "bg-black text-white"
-                      : "text-gray-700 hover:bg-gray-100"
+                  ${active
+                    ? "bg-black text-white"
+                    : "text-gray-700 hover:bg-gray-100"
                   }
                 `}
               >

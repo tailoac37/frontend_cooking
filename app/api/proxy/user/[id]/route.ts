@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BASE_URL = "https://cookingweb.onrender.com/api";
+const BASE_URL = "http://localhost:8081/api";
 
 export async function GET(
   req: NextRequest,
@@ -9,33 +9,26 @@ export async function GET(
   // 🔥 lấy params từ Promise
   const { id } = await context.params;
 
-  // 🔥 lấy token từ FE
+  // 🔥 lấy token từ FE (optional cho user profile)
   const token = req.headers.get("authorization") || "";
 
-  if (!token) {
+  // 🔥 gọi BE endpoint
+  const headers: HeadersInit = token
+    ? { Authorization: token }
+    : {};
+
+  const response = await fetch(`${BASE_URL}/getUser/${id}`, {
+    method: "GET",
+    headers,
+  });
+
+  if (!response.ok) {
     return NextResponse.json(
-      { error: "Unauthorized: missing token" },
-      { status: 401 }
+      { error: `Backend error: ${response.status}` },
+      { status: response.status }
     );
   }
 
-  // 🔥 gọi BE đúng endpoint của ông
-  const response = await fetch(`${BASE_URL}/getUser/${id}`, {
-    method: "GET",
-    headers: {
-      Authorization: token,
-    },
-  });
-
-  // 🔥 backend đôi lúc trả text → luôn parse an toàn
-  const raw = await response.text();
-
-  let json: any;
-  try {
-    json = JSON.parse(raw);
-  } catch {
-    json = raw;
-  }
-
-  return NextResponse.json(json, { status: response.status });
+  const data = await response.json();
+  return NextResponse.json(data);
 }

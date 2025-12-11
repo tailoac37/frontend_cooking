@@ -12,19 +12,21 @@ export async function PATCH(
 
   try {
     const token = req.headers.get("authorization") ?? "";
+    const contentType = req.headers.get("content-type") ?? "";
 
-    // Lấy FormData từ request FE
-    const form = await req.formData();
+    // ✅ FIX: Read raw body buffer instead of parsing FormData
+    // This preserves the exact multipart boundary sent by the browser
+    const bodyBuffer = await req.arrayBuffer();
 
-    // ❗Không set Content-Type — để fetch tự set boundary
     const backendRes = await fetch(
       `http://localhost:8081/api/admin/categories/${id}`,
       {
         method: "PATCH",
         headers: {
           Authorization: token,
+          "Content-Type": contentType, // Keep original boundary
         },
-        body: form,
+        body: bodyBuffer,
       }
     );
 

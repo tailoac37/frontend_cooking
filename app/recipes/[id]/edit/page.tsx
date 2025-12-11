@@ -55,8 +55,10 @@ export default function EditRecipePage() {
                 cookTime: data.cookTime?.toString() ?? "",
                 servings: data.servings?.toString() ?? "",
 
-                // ✅ category có thể null
-                category: data.category ?? "",
+                // ✅ Extract category name properly
+                category: typeof data.category === 'object' && data.category !== null
+                    ? data.category.name
+                    : (data.category || ""),
 
                 ingredients: Array.isArray(data.ingredients) && data.ingredients.length > 0
                     ? data.ingredients
@@ -217,13 +219,17 @@ export default function EditRecipePage() {
                 // 🔥 InstructionRequest chuẩn BACKEND:
                 instructions: formData.instructions.map((s) => ({
                     instruction: s.instruction,
-                    image: (s.files?.length ?? 0) > 0,    // nếu có file new = true
+                    // ✅ image = true nếu: có file mới HOẶC có ảnh cũ
+                    image: (s.files?.length ?? 0) > 0 || (s.previews?.length ?? 0) > 0,
                     existingUrl:
                         (s.files?.length ?? 0) > 0
                             ? null                         // đã có ảnh mới → ko cần ảnh cũ
                             : (s.previews?.[0] || null)    // ko upload mới → gửi ảnh cũ
                 })),
             };
+
+            // 🐛 Debug: Log payload để kiểm tra
+            console.log("📤 Payload gửi lên backend:", JSON.stringify(payload, null, 2));
 
             // ============================
             //   append JSON vào FormData
