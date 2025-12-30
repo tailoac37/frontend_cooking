@@ -45,10 +45,13 @@ export async function GET(req: NextRequest, context: any) {
 
   const token = req.headers.get("authorization") ?? "";
 
+  const headers: any = {};
+  if (token) {
+    headers.Authorization = token;
+  }
+
   const backendRes = await fetch(`${API_BASE}/review/${id}`, {
-    headers: {
-      Authorization: token,
-    },
+    headers,
     cache: "no-store",
   });
 

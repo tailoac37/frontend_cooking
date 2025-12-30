@@ -317,39 +317,62 @@ export default function ProfilePage() {
 
       {/* Đổi mật khẩu */}
       <div className="border-t border-gray-200 pt-6 mb-10">
-        <h2 className="text-lg font-semibold mb-4 flex items-center gap-2">
-          <FaLock className="text-gray-500" /> Đổi mật khẩu
-        </h2>
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-lg font-semibold flex items-center gap-2">
+            <FaLock className="text-gray-500" /> Đổi mật khẩu
+          </h2>
+          <Link
+            href="/forgot-password"
+            className="text-sm text-[#003459] hover:underline"
+          >
+            Quên mật khẩu cũ? Dùng OTP
+          </Link>
+        </div>
 
-        <label className="block text-xs text-gray-600 mb-1">MẬT KHẨU CŨ</label>
-        <input
-          type="password"
-          className="w-full border-b border-gray-300 mb-4 outline-none py-1"
-          value={passwords.oldPassword}
-          onChange={(e) =>
-            setPasswords({ ...passwords, oldPassword: e.target.value })
-          }
-        />
+        <div className="grid md:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-xs text-gray-600 mb-1">MẬT KHẨU CŨ</label>
+            <input
+              type="password"
+              placeholder="Nhập mật khẩu hiện tại"
+              className="w-full border border-gray-200 rounded-lg p-2 outline-none focus:border-[#003459] transition"
+              value={passwords.oldPassword}
+              onChange={(e) =>
+                setPasswords({ ...passwords, oldPassword: e.target.value })
+              }
+            />
+          </div>
 
-        <label className="block text-xs text-gray-600 mb-1">MẬT KHẨU MỚI</label>
-        <input
-          type="password"
-          className="w-full border-b border-gray-300 mb-4 outline-none py-1"
-          value={passwords.newPassword}
-          onChange={(e) =>
-            setPasswords({ ...passwords, newPassword: e.target.value })
-          }
-        />
+          <div>
+            <label className="block text-xs text-gray-600 mb-1">MẬT KHẨU MỚI</label>
+            <input
+              type="password"
+              placeholder="Nhập mật khẩu mới"
+              className="w-full border border-gray-200 rounded-lg p-2 outline-none focus:border-[#003459] transition"
+              value={passwords.newPassword}
+              onChange={(e) =>
+                setPasswords({ ...passwords, newPassword: e.target.value })
+              }
+            />
+          </div>
 
-        <label className="block text-xs text-gray-600 mb-1">XÁC NHẬN MẬT KHẨU MỚI</label>
-        <input
-          type="password"
-          className="w-full border-b border-gray-300 mb-4 outline-none py-1"
-          value={passwords.confirmPassword}
-          onChange={(e) =>
-            setPasswords({ ...passwords, confirmPassword: e.target.value })
-          }
-        />
+          <div>
+            <label className="block text-xs text-gray-600 mb-1">XÁC NHẬN MẬT KHẨU MỚI</label>
+            <input
+              type="password"
+              placeholder="Nhập lại mật khẩu mới"
+              className="w-full border border-gray-200 rounded-lg p-2 outline-none focus:border-[#003459] transition"
+              value={passwords.confirmPassword}
+              onChange={(e) =>
+                setPasswords({ ...passwords, confirmPassword: e.target.value })
+              }
+            />
+          </div>
+        </div>
+
+        <p className="text-xs text-gray-400 mt-2">
+          * Để trống nếu bạn không muốn thay đổi mật khẩu
+        </p>
       </div>
 
       {/* Thống kê + Công thức */}

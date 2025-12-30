@@ -6,13 +6,16 @@ export async function PATCH(req: NextRequest, context: any) {
   const token = req.headers.get("authorization") || "";
 
   try {
+    const headers: any = {};
+    if (token) {
+      headers.Authorization = token;
+    }
+
     const res = await fetch(
       `http://localhost:8081/api/recipes/${id}/view`,
       {
         method: "PATCH",
-        headers: {
-          Authorization: token,
-        },
+        headers,
       }
     );
 
